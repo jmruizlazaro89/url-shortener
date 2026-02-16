@@ -78,13 +78,16 @@ Run tests:
 ## Notes
 
 - Uses Virtual Threads for lightweight concurrency
-- In-memory DB for simplicity
+- In-memory DB for simplicity or Redis for production
 - Stateless design
 
 ---
 
 ## Future Improvements
 
+- Add additional tests
+- Implement contract testing
+- Create a swagger file for API documentation
 - Collision handling
 - Expiration support
 - Security enhancements
