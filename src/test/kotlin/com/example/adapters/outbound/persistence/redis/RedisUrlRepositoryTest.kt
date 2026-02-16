@@ -18,7 +18,7 @@ class RedisUrlRepositoryTest {
     private val cut = RedisUrlRepository(repo)
 
     @Test
-    fun save() {
+    fun `save should return stored value`() {
         // Given
         every { repo.save(any()) } returns RedisUrlEntity(shortCode, originalUrl)
 
@@ -32,7 +32,7 @@ class RedisUrlRepositoryTest {
     }
 
     @Test
-    fun findByShortCode() {
+    fun `findByShortCode should return original url`() {
         // Given
         every { repo.findById(shortCode) } returns Optional.of(RedisUrlEntity(shortCode, originalUrl))
 
@@ -45,7 +45,7 @@ class RedisUrlRepositoryTest {
     }
 
     @Test
-    fun findByShortCodeNotFound() {
+    fun `findByShortCode NotFound should return null`() {
         // Given
         every { repo.findById(shortCode) } returns Optional.empty()
 

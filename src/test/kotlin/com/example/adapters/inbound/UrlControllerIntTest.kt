@@ -36,6 +36,7 @@ class UrlControllerIntTest {
             Map::class.java
         )
 
+        // Then
         val code = shortenResponse.body!!["shortCode"] as String
         assertTrue(shortenResponse.statusCode.is2xxSuccessful)
         assertEquals("1niM5DUDjE1", code)

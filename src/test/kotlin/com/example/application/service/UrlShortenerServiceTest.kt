@@ -1,5 +1,6 @@
 package com.example.application.service
 
+import com.example.domain.exception.ShortUrlNotFoundException
 import com.example.domain.model.ShortUrl
 import com.example.domain.ports.outbound.ShortCodeGenerator
 import com.example.domain.ports.outbound.UrlRepository
@@ -8,6 +9,7 @@ import io.mockk.mockk
 import org.junit.jupiter.api.Tag
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 
 private const val code = "abc"
 
@@ -21,7 +23,7 @@ class UrlShortenerServiceTest {
     private val service = UrlShortenerService(repo, generator)
 
     @Test
-    fun testShorten() {
+    fun `should shorten url`() {
         // Given
         every { generator.generate(any()) } returns code
         every { repo.save(any()) } returns ShortUrl(1, originalUrl, code)
@@ -34,7 +36,7 @@ class UrlShortenerServiceTest {
     }
 
     @Test
-    fun testRetrieve() {
+    fun `should retrieve url`() {
         // Given
         every { repo.findByShortCode(code) } returns ShortUrl(1, originalUrl, code)
 
@@ -46,7 +48,7 @@ class UrlShortenerServiceTest {
     }
 
     @Test
-    fun testRetrieveNotFound() {
+    fun `retrieve should return not found url`() {
         // Given
         every { repo.findByShortCode(code) } returns null
 
@@ -54,6 +56,7 @@ class UrlShortenerServiceTest {
         try {
             service.retrieve(code)
         } catch (e: RuntimeException) {
+            assertTrue(e is ShortUrlNotFoundException)
             assertEquals("Short URL not found for code: $code", e.message)
         }
     }

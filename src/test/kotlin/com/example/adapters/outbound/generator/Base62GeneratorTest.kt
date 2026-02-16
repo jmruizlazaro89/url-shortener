@@ -11,19 +11,27 @@ class Base62GeneratorTest {
 
     @Test
     fun `should generate a base 62 code`() {
-        val code = generator.generate("https://www.example.com/long-url")
-        assertEquals("6Ow6dBNRmiz", code)
+        // Given
+        val url = "https://www.example.com/long-url"
 
-        val code2 = generator.generate("https://www.example.com/long-url")
-        assertEquals("6Ow6dBNRmiz", code2)
+        // When
+        val code = generator.generate(url)
+
+        // Then
+        assertEquals("6Ow6dBNRmiz", code)
     }
 
     @Test
     fun `should generate same base 62 code`() {
-        val code = generator.generate("https://www.example.com/long-url")
-        assertEquals("6Ow6dBNRmiz", code)
+        // Given
+        val url = "https://www.example.com/long-url"
 
-        val code2 = generator.generate("https://www.example.com/long-url")
+        // When
+        val code = generator.generate(url)
+        val code2 = generator.generate(url)
+
+        // Then
+        assertEquals("6Ow6dBNRmiz", code)
         assertEquals("6Ow6dBNRmiz", code2)
     }
 

@@ -13,7 +13,7 @@ class UrlControllerTest {
     private val controller = UrlController(useCase)
 
     @Test
-    fun testShorten() {
+    fun `Shorten should return shortCode`() {
         // Given
         val url = "https://www.example.com/long-url"
         val shortCode = "abc"
@@ -27,7 +27,7 @@ class UrlControllerTest {
     }
 
     @Test
-    fun testRetrieve() {
+    fun `Retrieve should retunr original url`() {
         // Given
         val code = "abc"
         val originalUrl = "https://www.example.com/long-url"
