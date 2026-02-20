@@ -22,4 +22,9 @@ class UrlShortenerService(
     override fun retrieve(code: String): String =
         repository.findByShortCode(code)?.originalUrl
             ?: throw ShortUrlNotFoundException(code)
+
+    override fun delete(timestamp: Long) {
+        
+        repository.cleanUpExpiredUrls(timestamp)
+    }
 }

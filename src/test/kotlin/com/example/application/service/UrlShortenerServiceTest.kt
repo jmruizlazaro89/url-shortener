@@ -6,6 +6,8 @@ import com.example.domain.ports.outbound.ShortCodeGenerator
 import com.example.domain.ports.outbound.UrlRepository
 import io.mockk.every
 import io.mockk.mockk
+import io.mockk.verify
+import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Tag
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -22,6 +24,11 @@ class UrlShortenerServiceTest {
     private val generator = mockk<ShortCodeGenerator>()
     private val service = UrlShortenerService(repo, generator)
 
+    @AfterEach
+    fun tearDown() {
+//        confirmVerified(repo, generator)
+    }
+
     @Test
     fun `should shorten url`() {
         // Given
@@ -33,6 +40,12 @@ class UrlShortenerServiceTest {
 
         // Then
         assertEquals(code, result)
+        verify(exactly = 1) {
+            repo.save(withArg {
+                assertEquals(originalUrl, it.originalUrl)
+                assertEquals(code, it.shortCode)
+            })
+        }
     }
 
     @Test

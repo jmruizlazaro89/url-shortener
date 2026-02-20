@@ -15,14 +15,19 @@ class H2UrlRepository(
         val entity = repo.save(
             UrlH2Entity(
                 originalUrl = shortUrl.originalUrl,
-                shortCode = shortUrl.shortCode
+                shortCode = shortUrl.shortCode,
+                timestamp = shortUrl.timestamp
             )
         )
-        return ShortUrl(entity.id, entity.originalUrl, entity.shortCode)
+        return ShortUrl(entity.id, entity.originalUrl, entity.shortCode, entity.timestamp)
     }
 
     override fun findByShortCode(code: String): ShortUrl? =
         repo.findByShortCode(code)?.let {
             ShortUrl(it.id, it.originalUrl, it.shortCode)
         }
+
+    override fun cleanUpExpiredUrls(timestamp: Long) {
+        repo.deleteByTimestampBefore(timestamp)
+    }
 }

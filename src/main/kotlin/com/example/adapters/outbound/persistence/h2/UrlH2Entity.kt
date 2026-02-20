@@ -11,5 +11,6 @@ data class UrlH2Entity(
     @Id @GeneratedValue
     val id: Long? = null,
     val originalUrl: String,
-    val shortCode: String
+    val shortCode: String,
+    val timestamp: Long
 )

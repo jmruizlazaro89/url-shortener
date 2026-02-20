@@ -25,4 +25,8 @@ class RedisUrlRepository(
         repo.findById(code)
             .map { ShortUrl(originalUrl = it.originalUrl, shortCode = it.shortCode) }
             .orElse(null)
+
+    override fun cleanUpExpiredUrls(timestamp: Long) {
+        // Redis handles expiration automatically based on the timeToLive set in the RedisUrlEntity
+    }
 }

@@ -14,11 +14,12 @@ private const val shortCode = "abc"
 class H2UrlRepositoryTest {
     private val repo = mockk<SpringDataH2Repository>()
     private val cut = H2UrlRepository(repo)
+    private val timestamp = System.currentTimeMillis()
 
     @Test
     fun save() {
         // Given
-        every { repo.save(any()) } returns UrlH2Entity(1, originalUrl, shortCode)
+        every { repo.save(any()) } returns UrlH2Entity(1, originalUrl, shortCode, timestamp)
 
         // When
         val result = cut.save(ShortUrl(1, originalUrl, shortCode))
@@ -32,7 +33,7 @@ class H2UrlRepositoryTest {
     @Test
     fun findByShortCode() {
         // Given
-        every { repo.findByShortCode(shortCode) } returns UrlH2Entity(1, originalUrl, shortCode)
+        every { repo.findByShortCode(shortCode) } returns UrlH2Entity(1, originalUrl, shortCode, timestamp)
 
         // When
         val result = cut.findByShortCode(shortCode)
